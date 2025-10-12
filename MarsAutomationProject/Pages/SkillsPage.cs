@@ -12,23 +12,17 @@ namespace MarsAutomationProject.Pages
     {
         private readonly IWebDriver _driver;
         private readonly WebDriverWait _wait;
-
         // Edit button (✏️ outline write icon)
         private IWebElement EditButton(string skill) =>
             _driver.FindElement(By.XPath($"//td[text()='{skill}']/following-sibling::td//i[contains(@class,'outline write icon')]"));
-
         // Delete button (❌ remove icon)
         private IWebElement DeleteButton(string skill) =>
             _driver.FindElement(By.XPath($"//td[text()='{skill}']/following-sibling::td//i[contains(@class,'remove icon')]"));
-
-
         public SkillsPage(IWebDriver driver)
         {
             _driver = driver;
             _wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
         }
-
-
         public void NavigateToSkillsTab()
         {
             var skillsTab = _wait.Until(d => d.FindElement(By.CssSelector("a[data-tab='second']")));
@@ -41,11 +35,6 @@ namespace MarsAutomationProject.Pages
             _wait.Until(d =>
                 d.FindElement(By.XPath("//div[@data-tab='second']//div[text()='Add New' and contains(@class, 'button')]")).Displayed);
         }
-
-        // ---------------------------
-        // Skill Operations
-        // ---------------------------
-
         public void ClickAddNew()
         {
             try
@@ -67,8 +56,6 @@ namespace MarsAutomationProject.Pages
                 throw new Exception("Error clicking Add New button.", ex);
             }
         }
-
-
         public void EnterSkillAndLevel(string skill, string level, bool isUpdate = false)
         {
             var input = _driver.FindElement(By.XPath("//input[@placeholder='Add Skill']"));
@@ -91,13 +78,11 @@ namespace MarsAutomationProject.Pages
                 ClickUpdate();
             }
         }
-
         public void ClickAdd()
         {
             var addButton = _driver.FindElement(By.XPath("//input[@type='button' and @value='Add']"));
             addButton.Click();
         }
-
         public bool IsSkillAndLevelListed(string skill, string level)
         {
             try
@@ -119,22 +104,6 @@ namespace MarsAutomationProject.Pages
                 return false;
             }
         }
-
-
-        public void SelectSkillLevel(string level)
-        {
-            var levelDropdown = _wait.Until(d => d.FindElement(By.Name("level")));
-            var options = levelDropdown.FindElements(By.TagName("option"));
-            foreach (var option in options)
-            {
-                if (option.Text.Equals(level, StringComparison.OrdinalIgnoreCase))
-                {
-                    option.Click();
-                    return;
-                }
-            }
-        }
-
         public void EditSkill(string oldSkill, string newLevel)
         {
             bool isUpdate = true;
@@ -144,39 +113,16 @@ namespace MarsAutomationProject.Pages
             //AddButton.Click();
 
         }
-
         public void ClickUpdate()
         {
             var updateButton = _driver.FindElement(By.XPath("//input[@type='button' and @value='Update']"));
             updateButton.Click();
         }
-
         public void DeleteSkill(string skill)
         {
             DeleteButton(skill).Click();
 
         }
-
-        public bool IsSkillListed(string skill)
-        {
-            try
-            {
-                var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
-
-                var row = wait.Until(driver =>
-                {
-                    return driver.FindElements(
-                        By.XPath($"//table[@class='ui fixed table']//tr[td[text()='{skill}']]")
-                    ).FirstOrDefault();
-                });
-                return row != null; // ✅ True if found
-            }
-            catch (WebDriverTimeoutException)
-            {
-                return false;
-            }
-        }
-
         public bool IsErrorMessageDisplayed(string message)
         {
             try
