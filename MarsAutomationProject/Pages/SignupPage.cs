@@ -18,15 +18,6 @@ namespace MarsAutomationProject.Pages
             _driver = driver;
             _wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
         }
-        private IWebElement Joinbutton => _driver.FindElement(By.XPath("//*[@id=\"home\"]/div/div/div[1]/div/button"));
-        private IWebElement FirstName => _driver.FindElement(By.XPath("/html/body/div[2]/div/div/form/div[1]/input"));
-        private IWebElement LastName => _driver.FindElement(By.XPath("/html/body/div[2]/div/div/form/div[2]/input"));
-        private IWebElement Email => _driver.FindElement(By.XPath("/html/body/div[2]/div/div/form/div[3]/input"));
-        private IWebElement Password => _driver.FindElement(By.XPath("/html/body/div[2]/div/div/form/div[4]/input"));
-        private IWebElement ConfirmPassword => _driver.FindElement(By.XPath("/html/body/div[2]/div/div/form/div[5]/input"));
-        private IWebElement AgreeTerms => _driver.FindElement(By.XPath("/html/body/div[2]/div/div/form/div[6]/div/div/input"));
-        private IWebElement SignupButton => _driver.FindElement(By.XPath("//*[@id=\"submit-btn\"]"));
-
         public void NavigateToSignup(string url)
         {
             try
@@ -38,7 +29,6 @@ namespace MarsAutomationProject.Pages
                 throw new Exception("Failed to navigate to login page.", ex);
             }
         }
-
         public void SignUp(string firstName, string lastName, string email, string password, string confirmPassword)
         {
             try
@@ -88,34 +78,6 @@ namespace MarsAutomationProject.Pages
                 throw new Exception("Error during sign-up.", ex);
             }
         }
-
-        public void EnterFirstName(string name)
-        {
-            FirstName.SendKeys(name);
-        }
-        public void EnterLastName(string name)
-        {
-            LastName.SendKeys(name);
-        }
-        public void EnterEmail(string email)
-        {
-            Email.SendKeys(email);
-        }
-
-        public void EnterPassword(string password)
-        {
-            Password.SendKeys(password);
-        }
-        public void EntercPassword(string password)
-        {
-            ConfirmPassword.SendKeys(password);
-        }
-
-        public void ClickAgree()
-        {
-            AgreeTerms.Click();
-        }
-
         public void ClickJoin()
         {
             try
@@ -136,8 +98,6 @@ namespace MarsAutomationProject.Pages
                 throw new Exception("Error clicking Join button.", ex);
             }
         }
-
-
         public void ClickSignup()
         {
 
@@ -159,7 +119,6 @@ namespace MarsAutomationProject.Pages
 
 
         }
-
         public bool IsConfirmationDisplayed()
         {
             try
@@ -195,7 +154,6 @@ namespace MarsAutomationProject.Pages
                 return false;
             }
         }
-
         public bool IsSignupButtonEnabled()
         {
             // Wait for the active modal to appear

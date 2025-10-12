@@ -88,15 +88,9 @@ namespace MarsAutomationProject.Pages
                 var passwordInput = _wait.Until(d => d.FindElement(By.Name("password")));
                 passwordInput.Clear();
                 passwordInput.SendKeys(password);
-
-                // click the visible label instead of the hidden input
-                //var rememberLabel = _wait.Until(
-                //    d => d.FindElement(By.CssSelector("label[for='rememberDetails']")));
-                //rememberLabel.Click();
                 var rememberMe = _wait.Until(d => d.FindElement(By.Name("rememberDetails")));
                 if (!rememberMe.Selected)
                     rememberMe.Click();
-
 
                 var loginButton = _wait.Until(
                     d => d.FindElement(By.CssSelector("button.fluid.ui.teal.button")));

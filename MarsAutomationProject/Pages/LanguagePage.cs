@@ -18,19 +18,6 @@ namespace MarsAutomationProject.Pages
             _wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
         }
 
-        // Locators (update IDs/XPaths based on your app)
-        private IWebElement AddNewButton => _driver.FindElement(By.Id("addNewLanguageBtn"));
-        private IWebElement LanguageNameField => _driver.FindElement(By.Id("languageName"));
-        private IWebElement LanguageLevelDropdown => _driver.FindElement(By.Id("languageLevel"));
-        private IWebElement AddButton => _driver.FindElement(By.Id("saveLanguageBtn"));
-        private IWebElement SuccessMessage => _driver.FindElement(By.Id("successMsg"));
-        private IWebElement ErrorMessage => _driver.FindElement(By.Id("errorMsg"));
-        // Generic locator for dynamic language row in the list
-        private IWebElement LanguageRow(string language) =>
-            _driver.FindElement(By.XPath($"//td[text()='{language}']"));
-
-
-
         // Edit button (✏️ outline write icon)
         private IWebElement EditButton(string language) =>
             _driver.FindElement(By.XPath($"//td[text()='{language}']/following-sibling::td//i[contains(@class,'outline write icon')]"));
@@ -38,7 +25,6 @@ namespace MarsAutomationProject.Pages
         // Delete button (❌ remove icon)
         private IWebElement DeleteButton(string language) =>
             _driver.FindElement(By.XPath($"//td[text()='{language}']/following-sibling::td//i[contains(@class,'remove icon')]"));
-
 
         public void EnterLanguageName(string language, string level, bool isUpdate = false)
         {
@@ -98,8 +84,6 @@ namespace MarsAutomationProject.Pages
             }
         }
 
-
-
         public void SelectLanguageLevel(string level)
         {
             var dropdown = _driver.FindElement(By.Name("level"));
@@ -125,38 +109,6 @@ namespace MarsAutomationProject.Pages
         {
             var updateButton = _driver.FindElement(By.XPath("//input[@type='button' and @value='Update']"));
             updateButton.Click();
-        }
-
-        public bool IsSuccessMessageDisplayed(string message)
-        {
-
-            try
-            {
-                var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(2)); // short wait
-                var element = wait.Until(driver =>
-                {
-                    var elements = driver.FindElements(By.CssSelector("div.ns-box-inner"));
-                    return elements.FirstOrDefault(); // returns null until at least one is found
-                });
-
-                if (element == null)
-                    return false;
-
-                string data = element.Text.Trim();
-                return data.Contains(message);
-            }
-            catch (WebDriverTimeoutException)
-            {
-                Console.WriteLine("Toast did not appear in time.");
-                return false;
-            }
-            catch (StaleElementReferenceException)
-            {
-                Console.WriteLine("Toast disappeared before reading text.");
-                return false;
-            }
-
-
         }
 
         public bool IsErrorMessageDisplayed(string message)
@@ -187,7 +139,6 @@ namespace MarsAutomationProject.Pages
                 return false;
             }
         }
-
 
         public bool IsLanguageAdded(string language, string level)
         {
@@ -250,7 +201,6 @@ namespace MarsAutomationProject.Pages
                 return false;
             }
         }
-
 
         public void EditLanguage(string oldLanguage, string newLevel)
         {
