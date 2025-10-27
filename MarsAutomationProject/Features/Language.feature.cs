@@ -121,7 +121,7 @@ namespace MarsAutomationProject.Features
         
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Language.feature.ndjson", 13);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Language.feature.ndjson", 14);
         }
         
         [global::NUnit.Framework.TestAttribute()]
@@ -247,8 +247,9 @@ namespace MarsAutomationProject.Features
         
         [global::NUnit.Framework.TestAttribute()]
         [global::NUnit.Framework.DescriptionAttribute("Delete multiple languages")]
-        [global::NUnit.Framework.TestCaseAttribute("French", "Fluent", "7", null)]
-        [global::NUnit.Framework.TestCaseAttribute("Tamil", "Basic", "8", null)]
+        [global::NUnit.Framework.TestCaseAttribute("English", "Basic", "7", null)]
+        [global::NUnit.Framework.TestCaseAttribute("Tamil", "Fluent", "8", null)]
+        [global::NUnit.Framework.TestCaseAttribute("French", "Conversational", "9", null)]
         public async global::System.Threading.Tasks.Task DeleteMultipleLanguages(string language, string level, string @__pickleIndex, string[] exampleTags)
         {
             string[] tagsOfScenario = exampleTags;
@@ -288,11 +289,11 @@ namespace MarsAutomationProject.Features
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "9";
+            string pickleIndex = "10";
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Add duplicate language", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 52
+#line 53
   this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -305,16 +306,17 @@ namespace MarsAutomationProject.Features
 #line 4
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 53
+#line 54
     await testRunner.WhenAsync("I click on the Add New button", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 54
-    await testRunner.AndAsync("I enter \"Spanish\" as the language name and \"Basic\" as the language level", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
 #line 55
-    await testRunner.AndAsync("I click on the Add button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+    await testRunner.AndAsync("I enter duplicate \"Spanish\" as the language name and \"Basic\" as the language leve" +
+                        "l as", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 56
+    await testRunner.AndAsync("I click on the Add button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 57
     await testRunner.ThenAsync("I should see an error message \"already exist\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -327,11 +329,11 @@ namespace MarsAutomationProject.Features
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "10";
+            string pickleIndex = "11";
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Add language with empty input", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 59
+#line 60
   this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -344,16 +346,16 @@ namespace MarsAutomationProject.Features
 #line 4
   await this.FeatureBackgroundAsync();
 #line hidden
-#line 60
+#line 61
     await testRunner.WhenAsync("I click on the Add New button", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 61
+#line 62
     await testRunner.AndAsync("I enter \"\" as the language name and \"Intermediate\" as the language level", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 62
+#line 63
     await testRunner.AndAsync("I click on the Add button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 63
+#line 64
     await testRunner.ThenAsync("Adding without language is unsuccessful", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }

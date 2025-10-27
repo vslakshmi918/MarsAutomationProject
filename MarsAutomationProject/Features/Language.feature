@@ -1,63 +1,63 @@
 ﻿Feature: Manage Languages
-  A user can add, edit, or delete languages after logging in in a sequential flow.
+  Each test is independent and handles its own data setup
 
   Background:
     Given I navigate to the login page
     And I login with email "subhavangalapudi@gmail.com" and password "Subha1982"
     And I am on the Home page
 
-  # Step 1: Add first language
   Scenario: Add a single language
     When I click on the Add New button
     And I enter "Spanish" as the language name and "Basic" as the language level
     And I click on the Add button
     Then the language "Spanish" with level "Basic" should be listed in my languages
 
-  # Step 2: Add multiple languages
-  Scenario Outline: Add multiple languages
+  Scenario Outline: Add multiple languages independently
     When I click on the Add New button
     And I enter "<Language>" as the language name and "<Level>" as the language level
     And I click on the Add button
     Then the language "<Language>" with level "<Level>" should be listed in my languages
-
     Examples:
-      | Language | Level           |
-      | English  | Basic           |
-      | Tamil    | Fluent          |
-      | French   | Conversational  |
+      | Language | Level          |
+      | English  | Basic          |
+      | Tamil    | Fluent         |
+      | French   | Conversational |
 
-  # Step 3: Edit multiple languages
-  Scenario Outline: Edit multiple languages
-    When user edits Language "<Language>" and Language Level "<Level>"
-    Then edited language "<Language>" with level "<Level>" should be updated in my languages
-
+  Scenario Outline: Edit a language
+    # Setup: Add the language first
+    Given I have added language "<OriginalLanguage>" with level "<OriginalLevel>"
+    # Test: Edit it
+    When I edit the language "<OriginalLanguage>" to "<NewLanguage>" with level "<NewLevel>"
+    Then the language "<NewLanguage>" with level "<NewLevel>" should be listed in my languages
+    And the language "<OriginalLanguage>" should not be listed
     Examples:
-      | Language | Level           |
-      | English  | Conversational  |
-      | Tamil    | Basic           |
-      | French   | Fluent          |
+      | OriginalLanguage | OriginalLevel | NewLanguage | NewLevel       |
+      | English          | Basic         | English     | Conversational |
+      | Tamil            | Fluent        | Tamil       | Basic          |
+      | French           | Conversational| French      | Fluent         |
 
-
-  # Step 4: Delete multiple languages
-  Scenario Outline: Delete multiple languages
-    When user deletes the Language "<Language>"
-    Then the language "<Language>" with level "<Level>" should be deleted from my languages
-
+  Scenario Outline: Delete a language
+    # Setup: Add the language first
+    Given I have added language "<Language>" with level "<Level>"
+    # Test: Delete it
+    When I delete the language "<Language>"
+    Then the language "<Language>" should not be listed in my languages
     Examples:
       | Language | Level  |
       | French   | Fluent |
       | Tamil    | Basic  |
 
-  # Step 5: Attempt to add a duplicate language
-  Scenario: Add duplicate language
+  Scenario: Cannot add duplicate language
+    # Setup: Add the language first
+    Given I have added language "Spanish" with level "Basic"
+    # Test: Try to add duplicate
     When I click on the Add New button
-    And I enter "Spanish" as the language name and "Basic" as the language level
+    And I enter "Spanish" as the language name and "Intermediate" as the language level
     And I click on the Add button
     Then I should see an error message "already exist"
 
-  # Step 6: Attempt to add a language without name
-  Scenario: Add language with empty input
+  Scenario: Cannot add language without name
     When I click on the Add New button
     And I enter "" as the language name and "Intermediate" as the language level
     And I click on the Add button
-    Then Adding without language is unsuccessful
+    Then I should see an error message indicating language name is required

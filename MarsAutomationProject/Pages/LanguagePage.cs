@@ -18,15 +18,11 @@ namespace MarsAutomationProject.Pages
             _wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
         }
 
-        // Edit button (✏️ outline write icon)
-        private IWebElement EditButton(string language) =>
-            _driver.FindElement(By.XPath($"//td[text()='{language}']/following-sibling::td//i[contains(@class,'outline write icon')]"));
-
         // Delete button (❌ remove icon)
         private IWebElement DeleteButton(string language) =>
             _driver.FindElement(By.XPath($"//td[text()='{language}']/following-sibling::td//i[contains(@class,'remove icon')]"));
 
-        public void EnterLanguageName(string language, string level, bool isUpdate = false)
+        public void EnterLanguageNameAndLevel(string language, string level, bool isUpdate = false)
         {
             var input = _driver.FindElement(By.XPath("//input[@placeholder='Add Language']"));
             input.Clear();
@@ -64,38 +60,6 @@ namespace MarsAutomationProject.Pages
             catch (Exception ex)
             {
                 throw new Exception("Error clicking Add New button.", ex);
-            }
-        }
-
-        public bool IsAddLanguageFormVisible()
-        {
-            try
-            {
-                var input = _wait.Until(d => d.FindElement(By.XPath("//input[@placeholder='Add Language']")));
-                var dropdown = _driver.FindElement(By.Name("level"));
-                var addBtn = _driver.FindElement(By.XPath("//input[@value='Add']"));
-                var cancelBtn = _driver.FindElement(By.XPath("//input[@value='Cancel']"));
-
-                return input.Displayed && dropdown.Displayed && addBtn.Displayed && cancelBtn.Displayed;
-            }
-            catch (NoSuchElementException)
-            {
-                return false;
-            }
-        }
-
-        public void SelectLanguageLevel(string level)
-        {
-            var dropdown = _driver.FindElement(By.Name("level"));
-            var options = dropdown.FindElements(By.TagName("option"));
-
-            foreach (var option in options)
-            {
-                if (option.Text.Trim().Equals(level, StringComparison.OrdinalIgnoreCase))
-                {
-                    option.Click();
-                    break;
-                }
             }
         }
 
@@ -162,26 +126,6 @@ namespace MarsAutomationProject.Pages
             }
         }
 
-        public bool IsLanguageListed(string language, string level)
-        {
-            try
-            {
-                var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
-                // Wait for the row that matches both language and level
-                var row = wait.Until(driver =>
-                {
-                    return driver.FindElements(
-                        By.XPath($"//table[@class='ui fixed table']//tr[td[text()='{language}'] and td[text()='{level}']]")
-                    ).FirstOrDefault();
-                });
-                return row != null; // ✅ True if found
-            }
-            catch (WebDriverTimeoutException)
-            {
-                return false;
-            }
-        }
-
         public bool IsLanguageListed(string language)
         {
             try
@@ -200,13 +144,6 @@ namespace MarsAutomationProject.Pages
             {
                 return false;
             }
-        }
-
-        public void EditLanguage(string oldLanguage, string newLevel)
-        {
-            bool isUpdate = true;
-            EditButton(oldLanguage).Click();
-            EnterLanguageName(oldLanguage, newLevel, isUpdate);
         }
 
         public void DeleteLanguage(string language)
